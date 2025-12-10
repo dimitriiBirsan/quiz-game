@@ -1,0 +1,289 @@
+.gmView {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+}
+
+@media (max-width: 900px) {
+    .gmView {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Main Content */
+.main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-lg);
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+}
+
+.gameInfo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.gameCode {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--color-accent-secondary);
+}
+
+.gameStatus {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-xl);
+    font-size: var(--text-base);
+    font-weight: 600;
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-fast);
+}
+
+.buttonPrimary {
+    background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+    color: white;
+}
+
+.buttonPrimary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.buttonSuccess {
+    background: var(--color-success);
+    color: white;
+}
+
+.buttonSuccess:hover:not(:disabled) {
+    box-shadow: 0 0 20px var(--color-success-glow);
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Question Preview */
+.questionCard {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    flex: 1;
+}
+
+.questionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-lg);
+}
+
+.questionNumber {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-accent-secondary);
+}
+
+.timer {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+}
+
+.timerWarning {
+    color: var(--color-warning);
+}
+
+.timerDanger {
+    color: var(--color-error);
+    animation: pulse 0.5s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.questionText {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: var(--space-lg);
+}
+
+/* Vote Progress */
+.voteProgress {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+    padding: var(--space-md);
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-md);
+}
+
+.voteLabel {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+}
+
+.voteBar {
+    flex: 1;
+    height: 8px;
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.voteFill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-accent-primary), var(--color-success));
+    transition: width var(--transition-base);
+}
+
+.voteCount {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--color-accent-secondary);
+}
+
+/* Sidebar */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.sidebarCard {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+}
+
+.sidebarTitle {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    margin-bottom: var(--space-md);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+/* Players List */
+.playersList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.playerItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-md);
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+}
+
+.playerInfo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.playerName {
+    font-weight: 500;
+}
+
+.playerScore {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+}
+
+.playerStatus {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--text-sm);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-full);
+}
+
+.statusReady {
+    background: var(--color-success-glow);
+    color: var(--color-success);
+}
+
+.statusWaiting {
+    background: rgba(255, 165, 2, 0.2);
+    color: var(--color-warning);
+}
+
+.statusVoted {
+    background: var(--color-accent-glow);
+    color: var(--color-accent-secondary);
+}
+
+/* Lobby State */
+.lobbyInfo {
+    text-align: center;
+    padding: var(--space-2xl);
+}
+
+.lobbyTitle {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+}
+
+.lobbySubtitle {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-xl);
+}
+
+.readyCount {
+    font-size: var(--text-4xl);
+    font-weight: 700;
+    color: var(--color-accent-secondary);
+    margin-bottom: var(--space-lg);
+}

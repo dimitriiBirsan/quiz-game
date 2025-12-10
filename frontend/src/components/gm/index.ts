@@ -1,0 +1,1 @@
+export { GameMasterView } from './GameMasterView';
