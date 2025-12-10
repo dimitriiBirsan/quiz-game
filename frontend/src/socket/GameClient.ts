@@ -1,5 +1,4 @@
 import type { Socket } from 'socket.io-client';
-import type { Question } from '../types';
 import type { GameAction } from '../state/gameReducer';
 
 /**
@@ -12,9 +11,10 @@ import type { GameAction } from '../state/gameReducer';
 
 /**
  * Create a new game (GM action)
+ * Note: Questions are stored on the backend for security
  */
-export function createGame(socket: Socket, questions: Question[]): void {
-    socket.emit('CREATE_GAME', { questions });
+export function createGame(socket: Socket): void {
+    socket.emit('CREATE_GAME', {});
 }
 
 /**

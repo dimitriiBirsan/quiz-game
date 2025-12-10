@@ -7,7 +7,6 @@ import {
     startMatch,
     setupEventListeners,
 } from '../socket/GameClient';
-import type { Question } from '../types';
 
 // Mock socket
 vi.mock('socket.io-client');
@@ -25,23 +24,10 @@ describe('GameClient', () => {
     });
 
     describe('createGame', () => {
-        it('should emit CREATE_GAME event with questions', () => {
-            const questions: Question[] = [
-                {
-                    id: 'Q1',
-                    text: 'Test question?',
-                    options: [
-                        { id: 'A', text: 'Option A' },
-                        { id: 'B', text: 'Option B' },
-                    ],
-                    correctAnswerId: 'A',
-                    timeLimitMs: 30000,
-                },
-            ];
+        it('should emit CREATE_GAME event (questions are stored on backend)', () => {
+            createGame(mockSocket);
 
-            createGame(mockSocket, questions);
-
-            expect(mockSocket.emit).toHaveBeenCalledWith('CREATE_GAME', { questions });
+            expect(mockSocket.emit).toHaveBeenCalledWith('CREATE_GAME', {});
             expect(mockSocket.emit).toHaveBeenCalledTimes(1);
         });
     });

@@ -2,7 +2,6 @@ import { useState } from 'react';
 import clsx from 'clsx';
 import { useSocket, GameClient } from '../../socket';
 import { useGameState, useGameDispatch } from '../../state';
-import { sampleQuestions } from '../../data/sampleQuestions';
 import styles from './LobbyScreen.module.css';
 
 export function LobbyScreen() {
@@ -20,7 +19,7 @@ export function LobbyScreen() {
 
     const handleCreateGame = () => {
         if (!socket) return;
-        GameClient.createGame(socket, sampleQuestions);
+        GameClient.createGame(socket);
         dispatch({ type: 'SET_IS_GM', payload: true });
     };
 

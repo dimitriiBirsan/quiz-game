@@ -16,7 +16,8 @@ import type {
     InterServerEvents,
     SocketData,
 } from './SocketEvents.js';
-import type { Game, PlayerDTO, GameDTO, Question } from '../types/index.js';
+import type { Game, PlayerDTO, GameDTO, Question, QuestionDTO } from '../types/index.js';
+import { sampleQuestions } from '../data/sampleQuestions.js';
 
 type TypedServer = Server<
     ClientToServerEvents,
@@ -69,9 +70,10 @@ export function setupSocketHandlers(io: TypedServer): void {
         // ─────────────────────────────────────────────
         // CREATE_GAME - GM creates a new game
         // ─────────────────────────────────────────────
-        socket.on('CREATE_GAME', ({ questions }) => {
+        socket.on('CREATE_GAME', () => {
             try {
-                const game = GameService.createGame(questions, socket.id);
+                // Use backend sample questions instead of client-provided ones
+                const game = GameService.createGame(sampleQuestions, socket.id);
 
                 // Store socket data
                 socket.data.currentGameId = game.gameId;
@@ -428,11 +430,10 @@ function handlePlayerLeave(io: TypedServer, socket: TypedSocket, gameId: string)
 /**
  * Sanitizes a question for client (removes correct answer for security)
  */
-function sanitizeQuestion(question: Question): Question {
-    // Create a copy without revealing the answer in the object
-    // Note: correctAnswerId is still included for validation purposes
-    // In a production app, you might want to strip this entirely
-    return { ...question };
+function sanitizeQuestion(question: Question): QuestionDTO {
+    // Remove correctAnswerId to prevent cheating
+    const { correctAnswerId, ...safeQuestion } = question;
+    return safeQuestion;
 }
 
 export { toGameDTO, getGameRoom, getGMRoom };

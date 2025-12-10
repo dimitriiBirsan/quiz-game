@@ -4,12 +4,12 @@
  * Defines all client-to-server and server-to-client events.
  */
 
-import type { GameDTO, PlayerDTO, Question } from '../types/index.js';
+import type { GameDTO, PlayerDTO, QuestionDTO } from '../types/index.js';
 
 // ============ Client to Server Events ============
 export interface ClientToServerEvents {
     // Game Management
-    CREATE_GAME: (data: { questions: Question[] }) => void;
+    CREATE_GAME: (data: {}) => void;
     JOIN_GAME: (data: { gameId: string; playerName: string }) => void;
     LEAVE_GAME: (data: { gameId: string }) => void;
 
@@ -39,7 +39,7 @@ export interface ServerToClientEvents {
 
     // Match Events
     MATCH_STARTED: (data: {
-        question: Question;
+        question: QuestionDTO;
         questionIndex: number;
         totalQuestions: number;
         endTime: number;
@@ -60,7 +60,7 @@ export interface ServerToClientEvents {
     }) => void;
 
     NEXT_QUESTION: (data: {
-        question: Question;
+        question: QuestionDTO;
         questionIndex: number;
         totalQuestions: number;
         endTime: number;

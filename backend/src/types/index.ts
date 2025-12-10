@@ -28,6 +28,17 @@ export interface Question {
     timeLimitMs: number;
 }
 
+/**
+ * Question DTO for client-facing payloads
+ * Omits correctAnswerId to prevent cheating
+ */
+export interface QuestionDTO {
+    id: string;
+    text: string;
+    options: QuestionOption[];
+    timeLimitMs: number;
+}
+
 // ============ Vote Types ============
 export interface Vote {
     playerId: string;

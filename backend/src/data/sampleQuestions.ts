@@ -1,7 +1,8 @@
-import type { Question } from '../types';
+import type { Question } from '../types/index.js';
 
 /**
- * Sample quiz questions for testing
+ * Sample quiz questions for the game
+ * These are stored on the backend and the correctAnswerId is never sent to clients
  */
 export const sampleQuestions: Question[] = [
     {
@@ -54,7 +55,7 @@ export const sampleQuestions: Question[] = [
     },
     {
         "id": "Q003",
-        "text": "Scenario: You’re fixing a bug reported with the priority **'P1 - Production Down'**. Upon inspection, you find the error is caused by a missing semicolon in a configuration file. What design principle has likely been violated, allowing such a trivial error to cause a catastrophic failure?",
+        "text": "Scenario: You're fixing a bug reported with the priority **'P1 - Production Down'**. Upon inspection, you find the error is caused by a missing semicolon in a configuration file. What design principle has likely been violated, allowing such a trivial error to cause a catastrophic failure?",
         "options": [
             {
                 "id": "A",
@@ -236,6 +237,6 @@ export const sampleQuestions: Question[] = [
         "correctAnswerId": "D",
         "timeLimitMs": 20000
     }
-]
+];
 
 export default sampleQuestions;

@@ -4,7 +4,7 @@ import { useShallow } from 'zustand/react/shallow';
 import type {
     GameStatus,
     Player,
-    Question,
+    QuestionDTO,
     GameCreatedPayload,
     PlayerJoinedPayload,
     PlayerLeftPayload,
@@ -35,7 +35,7 @@ export interface GameState {
     players: Player[];
 
     // Current question
-    currentQuestion: Question | null;
+    currentQuestion: QuestionDTO | null;
     questionIndex: number;
     totalQuestions: number;
     endTime: number | null;

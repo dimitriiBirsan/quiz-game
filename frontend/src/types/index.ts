@@ -20,6 +20,21 @@ export interface QuestionOption {
     text: string;
 }
 
+/**
+ * Question DTO received from backend
+ * Note: correctAnswerId is intentionally omitted for security
+ */
+export interface QuestionDTO {
+    id: string;
+    text: string;
+    options: QuestionOption[];
+    timeLimitMs: number;
+}
+
+/**
+ * Full Question type (only used for tests/mocks)
+ * @deprecated Use QuestionDTO for runtime types
+ */
 export interface Question {
     id: string;
     text: string;
@@ -74,7 +89,7 @@ export interface PlayerReadyChangedPayload {
 }
 
 export interface MatchStartedPayload {
-    question: Question;
+    question: QuestionDTO;
     questionIndex: number;
     totalQuestions: number;
     endTime: number;
@@ -95,7 +110,7 @@ export interface QuestionTimeoutPayload {
 }
 
 export interface NextQuestionPayload {
-    question: Question;
+    question: QuestionDTO;
     questionIndex: number;
     totalQuestions: number;
     endTime: number;
